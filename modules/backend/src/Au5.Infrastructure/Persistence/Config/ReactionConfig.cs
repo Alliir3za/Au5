@@ -22,5 +22,8 @@ public class ReactionConfig : IEntityTypeConfiguration<Reaction>
 		builder.Property(r => r.ClassName)
 			.IsRequired()
 			.HasMaxLength(100);
+
+		builder.Property(r => r.IsActive)
+			.IsRequired();
 	}
 }
