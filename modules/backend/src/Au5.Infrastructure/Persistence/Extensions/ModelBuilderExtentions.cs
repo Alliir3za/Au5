@@ -1,7 +1,5 @@
 using System.Reflection;
 using Au5.Domain.Common;
-using Au5.Domain.Entities;
-using Microsoft.EntityFrameworkCore;
 
 namespace Au5.Infrastructure.Persistence.Extensions;
 
@@ -49,9 +47,9 @@ public static class ModelBuilderExtension
 		static void SeedReactions(ModelBuilder modelBuilder)
 		{
 			modelBuilder.Entity<Reaction>().HasData(
-				new Reaction { Id = 1, Type = "Task", Emoji = "⚡", ClassName = "reaction-task" },
-				new Reaction { Id = 2, Type = "GoodPoint", Emoji = "⭐", ClassName = "reaction-important" },
-				new Reaction { Id = 3, Type = "Goal", Emoji = "🎯", ClassName = "reaction-question" });
+				new Reaction { Id = 1, Type = "Task", Emoji = "⚡", ClassName = "reaction-task", IsActive = true },
+				new Reaction { Id = 2, Type = "GoodPoint", Emoji = "⭐", ClassName = "reaction-important", IsActive = true },
+				new Reaction { Id = 3, Type = "Goal", Emoji = "🎯", ClassName = "reaction-question", IsActive = true });
 		}
 	}
 }

@@ -1,6 +1,3 @@
-using Au5.Application.Common.Abstractions;
-using Microsoft.EntityFrameworkCore;
-
 namespace Au5.Application.Features.Reactions.GetAllQuery;
 
 public sealed class GetAllReactionsQueryHandler(IApplicationDbContext dbContext)
@@ -11,6 +8,7 @@ public sealed class GetAllReactionsQueryHandler(IApplicationDbContext dbContext)
 	public async ValueTask<IReadOnlyCollection<Reaction>> Handle(GetAllReactionsQuery request, CancellationToken cancellationToken)
 	{
 		return await _context.Set<Reaction>()
+				.Where(x => x.IsActive)
 				.ToListAsync(cancellationToken)
 				.ConfigureAwait(false);
 	}

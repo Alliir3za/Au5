@@ -1,7 +1,3 @@
-using Au5.Domain.Entities;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
-
 namespace Au5.Infrastructure.Persistence.Config;
 
 public class ReactionConfig : IEntityTypeConfiguration<Reaction>
@@ -22,5 +18,8 @@ public class ReactionConfig : IEntityTypeConfiguration<Reaction>
 		builder.Property(r => r.ClassName)
 			.IsRequired()
 			.HasMaxLength(100);
+
+		builder.Property(r => r.IsActive)
+			.IsRequired();
 	}
 }
