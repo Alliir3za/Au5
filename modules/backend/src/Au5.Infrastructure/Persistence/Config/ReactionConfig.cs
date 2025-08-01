@@ -1,7 +1,3 @@
-using Au5.Domain.Entities;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
-
 namespace Au5.Infrastructure.Persistence.Config;
 
 public class ReactionConfig : IEntityTypeConfiguration<Reaction>
